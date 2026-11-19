@@ -51,7 +51,7 @@ public class FundsConfirmationConsentInitiationHandler extends AbstractConsentIn
 
     @Override
     protected String getInitialConsentStatus() {
-        return ExtensionEnums.ConsentStatusEnum.RECEIVED.toString();
+        return ExtensionEnums.ConsentStatusEnum.AWAIT_AUTH.toString();
     }
 
     @Override

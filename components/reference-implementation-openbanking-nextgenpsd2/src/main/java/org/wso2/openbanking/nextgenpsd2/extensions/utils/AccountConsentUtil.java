@@ -76,7 +76,8 @@ public final class AccountConsentUtil {
                                                                 ArrayList<ScaMethod> scaMethods, JSONObject payload)
             throws ExtensionException {
 
-        payload.put(CommonConstants.CONSENT_STATUS, createdConsent.getStatus());
+        payload.put(CommonConstants.CONSENT_STATUS, getBerlinStatus(ExtensionEnums.ConsentStatusEnum
+                .fromValue(createdConsent.getStatus())));
         payload.put(CommonConstants.CONSENT_ID, createdConsent.getId());
 
         JSONArray chosenSCAMethods = new JSONArray();
@@ -88,6 +89,23 @@ public final class AccountConsentUtil {
             payload.put(CommonConstants.SCA_METHODS, chosenSCAMethods);
         } else if (scaMethods.size() == 1) {
             payload.put(CommonConstants.CHOSEN_SCA_METHOD, chosenSCAMethods.get(0));
+        }
+    }
+
+    private static String getBerlinStatus(ExtensionEnums.ConsentStatusEnum status) {
+        switch (status) {
+            case AWAIT_AUTH:
+                return ExtensionEnums.ConsentStatusEnum.RECEIVED.toString();
+            case REJECTED_CC:
+                return ExtensionEnums.ConsentStatusEnum.REJECTED.toString();
+            case AUTHORISED:
+                return ExtensionEnums.ConsentStatusEnum.VALID.toString();
+            case REVOKED:
+                return ExtensionEnums.ConsentStatusEnum.REVOKED_BY_PSU.toString();
+            case EXPIRED_CC:
+                return ExtensionEnums.ConsentStatusEnum.EXPIRED.toString();
+            default:
+                return status.toString();
         }
     }
 

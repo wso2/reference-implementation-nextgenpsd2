@@ -267,7 +267,7 @@ public final class CommonConsentValidationUtil {
      */
     private static boolean isTokenRevocationRequired(StoredBasicConsentResourceData consentData) {
         //ToDo: Verify that these are the only statuses of transaction where a token revocation would be necessary
-        return ExtensionEnums.ConsentStatusEnum.VALID.toString().equals(consentData.getStatus())
+        return ExtensionEnums.ConsentStatusEnum.AUTHORISED.toString().equals(consentData.getStatus())
                 || ExtensionEnums.TransactionStatusEnum.ACCP.name().equals(consentData.getStatus());
     }
 

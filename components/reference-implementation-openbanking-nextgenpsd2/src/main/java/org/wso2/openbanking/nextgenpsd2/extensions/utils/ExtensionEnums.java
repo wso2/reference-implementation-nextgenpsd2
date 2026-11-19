@@ -116,7 +116,12 @@ public final class ExtensionEnums {
         VALID("valid"),
         REVOKED_BY_PSU("revokedByPsu"),
         EXPIRED("expired"),
-        TERMINATED_BY_TPP("terminatedByTpp");
+        TERMINATED_BY_TPP("terminatedByTpp"),
+        AWAIT_AUTH("AwaitingAuthorisation"),
+        REJECTED_CC("Rejected"),
+        AUTHORISED("Authorised"),
+        REVOKED("Revoked"),
+        EXPIRED_CC("Expired");
 
         private final String value;
 
