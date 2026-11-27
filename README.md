@@ -31,6 +31,7 @@ The OpenAPI extension can be found from [here](https://ob.docs.wso2.com/en/lates
 This reference implementation provides a comprehensive solution for implementing Open Banking NextGenPSD2 specifications, including:
 
 - **Reference Implementation Components**: Core Berlin NextGenPSD2 implementation
+- **Demo Backend**: Mock banking backend serving the account, payment and funds confirmation data the extensions read
 - **Self-Care Portal**: React-based application for account consent management
 - **Integration Test Suite**: Automated testing framework for Berlin toolkit validation
 - **Open Banking Test Suite**: Comprehensive test framework for Berlin API compliance
@@ -48,7 +49,8 @@ This reference implementation provides a comprehensive solution for implementing
 ```
 reference-implementation-nextgenpsd2/
 ├── components/                              # Core components
-│   └── reference-implementation-openbanking-nextgenpsd2/
+│   ├── reference-implementation-openbanking-nextgenpsd2/   # Extension web application
+│   └── reference-implementation-demo-backend/              # Demo banking backend web application
 ├── react-apps/                              # Frontend applications
 │   └── self-care-portal/                   # User consent management portal
 ├── integration-test-suite/                  # Integration test framework
@@ -63,17 +65,28 @@ reference-implementation-nextgenpsd2/
 
 ```bash
 git clone https://github.com/wso2/reference-implementation-nextgenpsd2.git
-cd components/reference-implementation-openbanking-nextgenpsd2
+cd reference-implementation-nextgenpsd2
 ```
 
 ### Build Commands
+
+Run these from the root of the repository so that both web applications are built.
 
 | Command | Description |
 | :--- | :--- |
 | `mvn install` | Build the project without cleaning the folders |
 | `mvn clean install` | Clean and build from scratch |
 
+The build produces two web applications:
+
+| Web application | Built artifact | Deployed context |
+| :--- | :--- | :--- |
+| Extensions | `components/reference-implementation-openbanking-nextgenpsd2/target/api#reference-implementation#ob#nextgenpsd2.war` | `/api/reference-implementation/ob/nextgenpsd2` |
+| Demo backend | `components/reference-implementation-demo-backend/target/api#openbanking#nextgenpsd2#backend.war` | `/api/openbanking/nextgenpsd2/backend` |
+
 ## Installation and Setup
+
+### Extensions Web Application
 
 1. Goto /components/reference-implementation-openbanking-nextgenpsd2/target/ folder and host the `api#reference-implementation#ob#nextgenpsd2.war` in a preferred location and get the base URL.
 
@@ -86,6 +99,43 @@ NOTE:
   http_method = "all"
   secure = "false"
   ```
+
+### Demo Backend Web Application
+
+The demo backend is a mock banking backend. The extensions call it for the account, balance, transaction,
+payment and funds confirmation data they need, so it has to be deployed and reachable before the extensions
+are exercised. Replace it with the real core banking system of the deployment when moving beyond a demo.
+
+1. Goto /components/reference-implementation-demo-backend/target/ folder and host the
+   `api#openbanking#nextgenpsd2#backend.war` in a preferred location and get the base URL.
+
+NOTE:
+- If you are hosting this in WSO2 Identity Server copy the `api#openbanking#nextgenpsd2#backend.war` to the
+  `<IS_HOME>/repository/deployment/server/webapps` folder. The web application is deployed to the
+  `/api/openbanking/nextgenpsd2/backend` context, taken from the name of the war file.
+- Add the following configurations to the deployment.toml file inside the `<IS_HOME>/repository/conf` folder
+  so that the backend services can be invoked without an Identity Server session.
+  ```
+  [[resource.access_control]]
+  context = "(.*)/api/openbanking/nextgenpsd2/backend/(.*)"
+  http_method = "all"
+  secure = "false"
+  ```
+- The backend exposes the following JAX-RS services under the `/services` path of its context:
+
+  | Service | Path | Purpose |
+  | :--- | :--- | :--- |
+  | Accounts | `/services/accounts` | Account, card account, balance and transaction retrieval |
+  | Payments | `/services/payments` | Payment submission, retrieval, status and cancellation |
+  | Funds confirmation | `/services/funds-confirmations` | Confirmation of the availability of funds |
+  | Account lookup | `/services/v130/accounts` | Accounts shareable or payable by a given user |
+  | User lookup | `/services/v130/users` | Users of a given account |
+
+- The base URL of the backend is what the extensions read from the `backend.base.url` setting described
+  below. It defaults to `http://localhost:9766/api/openbanking/nextgenpsd2/backend/services`, which matches
+  the web application hosted on a local Identity Server over HTTP. Override it when the backend is hosted
+  elsewhere, and keep `accounts.shareable.path`, `accounts.payable.path` and `payments.path` aligned with the
+  paths the hosted backend serves.
 
 ## Configuring WSO2 Open Banking Accelerator 4.0.0 
 
