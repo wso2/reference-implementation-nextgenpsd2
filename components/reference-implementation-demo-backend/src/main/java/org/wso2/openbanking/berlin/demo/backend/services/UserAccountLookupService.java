@@ -138,7 +138,7 @@ public class UserAccountLookupService {
                 "      \"maskedPan\": \"123456xxxxxx1234\",\n" +
                 "      \"isDefault\": false,\n" +
                 "      \"currency\": \"EUR\"\n" +
-                "    }, \n" +
+                "    } \n" +
                 "    {\n" +
                 "      \"iban\": \"DE12345678901234567890\",\n" +
                 "      \"isDefault\": false,\n" +
