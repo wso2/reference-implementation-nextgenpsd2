@@ -78,7 +78,7 @@ public class AccountConsentInitiationHandler extends AbstractConsentInitiationHa
 
     @Override
     protected String getInitialConsentStatus() {
-        return ExtensionEnums.ConsentStatusEnum.AWAIT_AUTH.toString();
+        return ExtensionEnums.ConsentStatusEnum.RECEIVED.toString();
     }
 
     @Override

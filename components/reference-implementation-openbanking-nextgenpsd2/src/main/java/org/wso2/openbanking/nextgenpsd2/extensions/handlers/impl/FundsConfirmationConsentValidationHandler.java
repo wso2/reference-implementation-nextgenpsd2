@@ -62,7 +62,7 @@ public class FundsConfirmationConsentValidationHandler implements ConsentValidat
             log.debug(String.format("[%s] Checking if consent of Id %s is in a valid state", requestId, consentId));
         }
         if (!StringUtils.equals(consentResource.getStatus(),
-                ExtensionEnums.ConsentStatusEnum.AUTHORISED.toString())) {
+                ExtensionEnums.ConsentStatusEnum.VALID.toString())) {
             throw new ValidationFailureException(Response.Status.BAD_REQUEST,
                     ErrorUtil.constructBerlinError(null, TPPMessage.CategoryEnum.ERROR,
                             TPPMessage.CodeEnum.CONSENT_UNKNOWN, ErrorConstants.CONSENT_INVALID_STATE));

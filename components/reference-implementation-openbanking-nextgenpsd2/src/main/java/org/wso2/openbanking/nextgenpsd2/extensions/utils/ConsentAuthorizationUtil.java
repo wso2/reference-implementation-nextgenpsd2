@@ -168,7 +168,7 @@ public final class ConsentAuthorizationUtil {
         boolean isApplicable = false;
 
         if (StringUtils.equals(ExtensionEnums.ConsentTypeEnum.ACCOUNTS.toString(), type)) {
-            isApplicable = StringUtils.equals(ExtensionEnums.ConsentStatusEnum.AWAIT_AUTH.toString(), consentStatus)
+            isApplicable = StringUtils.equals(ExtensionEnums.ConsentStatusEnum.RECEIVED.toString(), consentStatus)
                     || StringUtils.equals(ExtensionEnums.ConsentStatusEnum.PARTIALLY_AUTHORISED.toString(),
                     consentStatus);
 
@@ -182,7 +182,7 @@ public final class ConsentAuthorizationUtil {
             }
 
         } else if (StringUtils.equals(ExtensionEnums.ConsentTypeEnum.FUNDS_CONFIRMATION.toString(), type)) {
-            isApplicable = StringUtils.equals(ExtensionEnums.ConsentStatusEnum.AWAIT_AUTH.toString(), consentStatus)
+            isApplicable = StringUtils.equals(ExtensionEnums.ConsentStatusEnum.RECEIVED.toString(), consentStatus)
                     || StringUtils.equals(ExtensionEnums.ConsentStatusEnum.PARTIALLY_AUTHORISED.toString(),
                     consentStatus);
         }
@@ -451,7 +451,7 @@ public final class ConsentAuthorizationUtil {
 
         if (haveAllPassed) {
             return isTransaction ? ExtensionEnums.TransactionStatusEnum.ACCP.name()
-                    : ExtensionEnums.ConsentStatusEnum.AUTHORISED.toString();
+                    : ExtensionEnums.ConsentStatusEnum.VALID.toString();
         }
 
         // Has at least one of the other authorisations failed
